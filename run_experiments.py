@@ -1,51 +1,3 @@
-#!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-"""
-MURSA_Final_RQ1_RQ4.py
-
-Multi-View Unsupervised Risk Scoring for Software Assessment (MURSA)
-===================================================================
-Single-click experimental runner aligned with the finalized methodology,
-experimental setup, and RQ1-RQ4 evaluation design.
-
-Core guarantees
----------------
-1. No target-project defect label is used to construct views, orient metrics,
-   estimate risk scores, fit cross-view dependence, construct graphs, refine
-   risk, choose the Otsu threshold, or set MURSA parameters.
-2. Every retained metric is assigned to exactly one semantic software-risk view.
-3. MURSA is deterministic for fixed data and parameters. Randomized stress tests
-   use fixed reproducible seeds and never use defect labels to create perturbations.
-4. Manuscript performance measures are ROC-AUC and MCC only.
-5. Dataset discovery and table-reading conventions are retained from the supplied
-   implementation, while all finalized RQ analyses are implemented here.
-
-Implemented research questions
-------------------------------
-RQ1  Comparative effectiveness. The runner exports MURSA project-level ROC-AUC
-     and MCC for combination with the finalized external baseline table.
-RQ2  Component validity. Tests directional evidence, semantic views, dependence-
-     aware coupling, graph refinement, and matched-size random view partitions.
-RQ3  Robustness. Tests k and beta sensitivity, controlled software-risk view
-     availability across the four benchmark families, orientation misspecification, Otsu threshold behavior,
-     and descriptive runtime/scaling evidence.
-RQ4  Attribution validity. Tests leave-one-view-out faithfulness, dominant-view
-     behavioral effect, 90% module-subsampling stability, and repository-level
-     dominant-view distributions among correctly flagged defective modules.
-
-Install
--------
-    pip install numpy pandas scipy scikit-learn openpyxl
-
-Single-click full run
----------------------
-    python MURSA_Final_RQ1_RQ4.py --root "Dataset-MURSA" --out "MURSA_Results"
-
-Quick smoke test on one project
--------------------------------
-    python MURSA_Final_RQ1_RQ4.py --root "Dataset-MURSA" --out "MURSA_Test" --max_projects 1 --random_partition_draws 2 --orientation_draws 2 --stability_draws 2
-"""
-
 from __future__ import annotations
 
 import argparse
@@ -84,10 +36,6 @@ from sklearn.neighbors import NearestNeighbors
 from MURSA import (VIEW_ORDER, VIEW_SHORT, arr, empirical_midrank, normal_scores, directional_evidence_from_u, compute_view_evidence, pooled_directional_score, safe_corr, bvn_cdf_vector, couple_views, build_view_transition, construct_multiview_graph, refine_vector, refine_matrix, local_view_attribution, otsu_threshold_exact, binary_decision, mursa_predict)
 EPS = 1e-12
 
-
-# -----------------------------------------------------------------------------
-# 1. Dataset configuration -- same discovery/label conventions as supplied code
-# -----------------------------------------------------------------------------
 LABELS = {
     "aeeem": "bugs",
     "github": "contains_bug",
@@ -100,10 +48,6 @@ LABELS = {
 
 EXTS = {".csv", ".txt", ".data", ".dat", ".arff", ".xlsx", ".xls"}
 
-
-# -----------------------------------------------------------------------------
-# 2. General utilities
-# -----------------------------------------------------------------------------
 def setup_logger(out: Path) -> None:
     (out / "logs").mkdir(parents=True, exist_ok=True)
     for h in list(logging.root.handlers):
@@ -183,9 +127,6 @@ def jsonable(obj: Any) -> Any:
     raise TypeError(f"Object of type {type(obj).__name__} is not JSON serializable")
 
 
-# -----------------------------------------------------------------------------
-# 3. Dataset reading -- retained from the supplied MCS-LFSDP conventions
-# -----------------------------------------------------------------------------
 def candidate_labels_for_dataset(dataset: str) -> List[str]:
     preferred = LABELS.get(dataset, "")
     common = [
@@ -390,12 +331,6 @@ def drop_leakage_columns(df: pd.DataFrame, label: str) -> Tuple[pd.DataFrame, Li
 
 
 def preprocess(path: Path) -> Tuple[pd.DataFrame, str, str, List[str]]:
-    """
-    Keep the supplied file/label-reading behavior, but make preprocessing match
-    the finalized manuscript: remove identifiers/leakage fields, treat infinities
-    as missing, median-impute later, and discard constants later. No label-based
-    duplicate/conflict filtering is performed.
-    """
     dataset = dataset_of(path)
     df = read_any_table_loose(path)
     if df.empty:
@@ -416,9 +351,6 @@ def preprocess(path: Path) -> Tuple[pd.DataFrame, str, str, List[str]]:
         return pd.DataFrame(), label, dataset, []
 
     df, dropped_leakage = drop_leakage_columns(df, label)
-
-    # Preserve genuine numeric measurements; do not manufacture numeric metrics
-    # from arbitrary categorical identifiers.
     for c in list(df.columns):
         if c == label:
             continue
@@ -440,15 +372,6 @@ def preprocess(path: Path) -> Tuple[pd.DataFrame, str, str, List[str]]:
     return numeric_df.reset_index(drop=True), label, dataset, dropped_leakage
 
 
-# -----------------------------------------------------------------------------
-# 4. Predefined semantic mapping and risk orientations
-# -----------------------------------------------------------------------------
-
-# Exact-name overrides are intentionally visible and label-independent. Extend this
-# dictionary in the replication package when a dataset contains a metric whose
-# semantics cannot be resolved from the fixed rules below.
-# Values: metric canonical name -> (view, orientation, rationale)
-# orientation: +1 upper-tail risk, -1 lower-tail risk, 0 two-sided, None graph-only.
 MURSA_METRIC_OVERRIDES: Dict[str, Tuple[str, Optional[int], str]] = {
     "tcc": ("structural_burden", -1, "higher cohesion is protective"),
     "lcc": ("structural_burden", -1, "higher cohesion is protective"),
