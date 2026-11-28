@@ -4,12 +4,7 @@
 
 **MURSA: Multi-View Unsupervised Risk Scoring for Software Assessment**
 
-Dipender Singh and Sandeep Kumar  
-Department of Computer Science and Engineering, Indian Institute of Technology Roorkee, India
-
 This repository is the replication package accompanying the manuscript *Direction-Aware Multi-View Learning for Unsupervised Software Module Risk Assessment*. It documents the proposed method, benchmark datasets, metric definitions, semantic view assignments, risk orientations, comparative methods and experimental evaluation.
-
-> **Development snapshot — not yet a verified public release.** The source and archived results are included, but baseline source, approved mappings, dataset verification and experimental provenance remain outstanding. See `Documentation/RELEASE_STATUS.md`.
 
 ## Contents
 
@@ -26,8 +21,7 @@ This repository is the replication package accompanying the manuscript *Directio
 - [Results and statistical analysis](#results-and-statistical-analysis)
 - [Repository structure](#repository-structure)
 - [Installation and execution](#installation-and-execution)
-- [Release verification](#release-verification)
-- [Citation](#citation)
+
 
 ## Overview
 
@@ -104,8 +98,7 @@ These counts reproduce Table I of the manuscript. They are not counts of risk-or
 | AEEEM | Mylyn | 61 | 1862 | 13.16 |
 | AEEEM | Pde | 61 | 1497 | 13.96 |
 
-Project names follow the manuscript. Actual filenames and identifiers should be recorded in the dataset manifest, including any spelling variants such as Wicket or ZXing used by the original files. Related releases of the same system are treated as separate benchmark targets, and the dependence among related releases is considered in the manuscript's threats to validity.
-
+Project names follow the manuscript. Actual filenames and identifiers should be recorded in the dataset manifest, including any spelling variants such as Wicket or ZXing used by the original files.
 ## Dataset sources
 
 The following are the original dataset references cited in the manuscript. Dataset download locations, exact release identifiers, original filenames, file checksums and redistribution terms should be recorded in the dataset manifest for the final release.
@@ -118,8 +111,6 @@ The following are the original dataset references cited in the manuscript. Datas
 ### Dataset organisation
 
 The `Datasets/` directory contains four dataset-family folders: `JIRA/`, `ReLink/`, `PROMISE/` and `AEEEM/`. Only the 27 selected benchmark project files should be placed under this input directory. Store documentation, metadata tables and processed outputs outside the raw-data directory because the runner recursively discovers supported table files.
-
-The preprocessed data and project-level manifests belong in separate locations. Distribute the original datasets only where their licences permit redistribution. Otherwise, provide the exact retrieval and preparation instructions.
 
 ## Data preprocessing
 
@@ -245,9 +236,8 @@ RQ1 compares MURSA with eight existing unsupervised methods under the common tar
 | TCL | Threshold-based prediction | Kumar et al., 2022 [13] |
 | TCLP | Threshold-based prediction | Kumar et al., 2022 [13] |
 
-The `Baseline_Implementations/` directory is intended to contain executable implementations, original implementation provenance, version identifiers, method-specific parameters, preprocessing requirements, random seed schedules and execution instructions. For any method reimplemented from its original publication, the documentation should explain implementation decisions and deviations. Third-party code must retain its applicable attribution and licence notices.
+The `Baseline_Implementations/` directory is intended to contain executable implementations, original implementation provenance, version identifiers, method-specific parameters, preprocessing requirements, random seed schedules and execution instructions.
 
-The supplied MURSA runner does **not** execute these eight baselines. It exports MURSA's RQ1 results. Use the baseline orchestration and archive-analysis scripts with the actual baseline implementations and recorded seeds. Do not mix newly executed scores with historical scores as if they came from a single experimental run.
 
 ## Experimental protocol
 
@@ -383,11 +373,3 @@ Run from the repository root using Python 3.13.5. `requirements.txt` pins the ve
 8. Run `python Statistical_Analysis/analyse_fresh.py` after a complete fresh run for project-level statistical summaries and fresh figures.
 9. Run `python -m unittest discover -s tests` for the included synthetic checks.
 10. Run `python run_all.py --mursa-only` for a provisional MURSA-only pipeline. After supplying the original baseline implementations and configuration, use `python run_all.py` for the full workflow. Do not reuse an output directory containing results from a different run.
-
-## Release verification
-
-See [release status](Documentation/RELEASE_STATUS.md) for blockers and [source changes](Documentation/SOURCE_CHANGES.md) for modifications relative to the supplied runner. Do not publish as a verified replication package until all release blockers are resolved. The final manuscript values remain the comparison reference. New measurements are stored separately, never adjusted to reproduce reported values.
-
-## Citation
-
-Dipender Singh and Sandeep Kumar, *Direction-Aware Multi-View Learning for Unsupervised Software Module Risk Assessment* (manuscript). Add publication venue, DOI and archival version when assigned. Third-party code and datasets retain their original terms. The authors must select and approve a software licence before public distribution.
