@@ -1,0 +1,1 @@
+Place one original project file for each of the 27 manuscript projects in the corresponding family folder. Verify exact versions, source and permissions. The expected label fields are RealBug (JIRA), isDefective (ReLink), bug (PROMISE), and bugs (AEEEM).

@@ -1,0 +1,3 @@
+# Metric mapping
+
+`Metric_Definitions.md` preserves the supplied metric dictionary. `prepare_data.py` exports candidate assignments from the original runner's name-based rules. These are not certified as the actual approved metric-by-metric mapping for the published experiment. The original source uses generic name patterns which can activate views inconsistent with the manuscript. Obtain the exact executed mappings, review the definitions and rationale, and reconcile the source against them before releasing. Do not force the expected active-view count by relabelling views after the experiment.
