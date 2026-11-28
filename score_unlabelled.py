@@ -1,6 +1,3 @@
-"""Score one preprocessed, label-free metric matrix with an approved mapping.
-The shared mursa_predict function must derive n from d['X'], not d['y'].
-"""
 import argparse
 from pathlib import Path
 import sys
