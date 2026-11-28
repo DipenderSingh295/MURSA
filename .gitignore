@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.venv/
+Results/Fresh/
+Results/Baselines/
+Results/Archive_Analysis/
+Results/Prepared/
